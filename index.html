@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>שלהבת בנים · ניהול</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="theme-color" content="#0e8f86">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="שלהבת בנים">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;font:17px/1.5 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#111418;background:linear-gradient(160deg,#e6f6f4,#f6eaf3)}
+.card{width:min(92vw,400px);background:#fff;border-radius:28px;padding:32px 26px;text-align:center;box-shadow:0 18px 40px rgba(17,20,24,.12)}
+img{width:132px;height:132px;border-radius:30px}
+h1{margin:10px 0 4px;font-size:28px;color:#0e8f86}
+p{margin:0 0 22px;color:#5b6370}
+a,button{display:block;width:100%;min-height:54px;border-radius:16px;font:inherit;font-weight:700;border:0;cursor:pointer;text-decoration:none;line-height:54px;margin-top:12px}
+.pri{background:linear-gradient(120deg,#0e8f86,#6b2a63);color:#fff}
+.sec{background:#f1f3f5;color:#111418}
+.ios{display:none;margin-top:16px;font-size:15px;color:#5b6370;background:#f8f9fa;border-radius:14px;padding:12px}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div class="card">
+  <img src="icon-512.png" alt="">
+  <h1>שלהבת בנים</h1>
+  <p>אפליקציית הניהול של בית הספר</p>
+  <button id="inst" class="pri hide">התקנת האפליקציה</button>
+  <a id="open" class="sec" href="https://script.google.com/macros/s/AKfycbzRZc287r91zCN6ko_xrVQinAYXQRbgWcw3XlWYY8iuA5JApJmEL0YmSFAEDNHDbd83nw/exec">פתיחת האפליקציה</a>
+  <div id="ios" class="ios">באייפון: לוחצים על כפתור השיתוף ⬆︎ ואז "הוספה למסך הבית".</div>
+</div>
+<script>
+var APP='https://script.google.com/macros/s/AKfycbzRZc287r91zCN6ko_xrVQinAYXQRbgWcw3XlWYY8iuA5JApJmEL0YmSFAEDNHDbd83nw/exec';
+var standalone=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+if(standalone){location.replace(APP)}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+var dp,btn=document.getElementById('inst');
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;btn.classList.remove('hide')});
+btn.addEventListener('click',function(){if(!dp)return;dp.prompt();dp.userChoice.then(function(){dp=null;btn.classList.add('hide')})});
+window.addEventListener('appinstalled',function(){btn.textContent='האפליקציה הותקנה';btn.disabled=true});
+if(/iphone|ipad|ipod/i.test(navigator.userAgent)&&!standalone)document.getElementById('ios').style.display='block';
+</script>
+</body>
+</html>
